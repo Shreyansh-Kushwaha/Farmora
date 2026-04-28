@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 60 30% 99%;
+    --foreground: 150 20% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 150 20% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 20% 12%;
+    --primary: 142 55% 32%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 35% 94%;
+    --secondary-foreground: 30 30% 18%;
+    --muted: 60 12% 95%;
+    --muted-foreground: 150 8% 42%;
+    --accent: 90 45% 92%;
+    --accent-foreground: 142 55% 22%;
+    --destructive: 0 75% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 150 14% 90%;
+    --input: 150 14% 90%;
+    --ring: 142 55% 32%;
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 150 18% 7%;
+    --foreground: 60 20% 96%;
+    --card: 150 16% 10%;
+    --card-foreground: 60 20% 96%;
+    --popover: 150 16% 10%;
+    --popover-foreground: 60 20% 96%;
+    --primary: 142 60% 48%;
+    --primary-foreground: 150 30% 8%;
+    --secondary: 30 14% 16%;
+    --secondary-foreground: 60 20% 96%;
+    --muted: 150 12% 14%;
+    --muted-foreground: 150 8% 62%;
+    --accent: 142 30% 18%;
+    --accent-foreground: 142 60% 80%;
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 60 20% 96%;
+    --border: 150 14% 18%;
+    --input: 150 14% 18%;
+    --ring: 142 60% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  ::selection {
+    background-color: hsl(var(--primary) / 0.25);
+    color: hsl(var(--accent-foreground));
+  }
+
+  /* Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--primary) / 0.5) transparent;
+  }
+
+  /* WebKit / Blink */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--primary) / 0.4);
+    border-radius: 9999px;
+    border: 2px solid hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--primary) / 0.7);
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    @apply bg-gradient-to-br from-leaf-700 via-leaf-500 to-soil-500 bg-clip-text text-transparent;
+  }
+  .dark .gradient-text {
+    @apply bg-gradient-to-br from-leaf-200 via-leaf-300 to-soil-200 bg-clip-text text-transparent;
+  }
+  .grid-pattern {
+    background-image:
+      radial-gradient(circle at 1px 1px, hsl(var(--border)) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+}
+
+@keyframes leaf-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(40px, 50vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(-20px, 110vh, 0) rotate(360deg);
+  }
+}
+
+.animate-leaf-fall {
+  animation: leaf-fall linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-leaf-fall {
+    animation: none;
+  }
+}
