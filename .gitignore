@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.DS_Store
+*.log
+.vercel
+*.tsbuildinfo
+
+# Claude
+.claude/
+.agents/
+CLAUDE.md
+.claude.json
+.claude.local.json
+.mcp.json
